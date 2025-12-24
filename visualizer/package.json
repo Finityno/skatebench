@@ -3,15 +3,9 @@
   "version": "0.1.0",
   "private": true,
   "scripts": {
-<<<<<<< Updated upstream
     "build": "next build --webpack",
     "dev": "next dev --webpack",
     "lint": "next lint",
-=======
-    "build": "next build",
-    "dev": "next dev",
-    "lint": "eslint .",
->>>>>>> Stashed changes
     "start": "next start"
   },
   "dependencies": {

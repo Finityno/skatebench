@@ -54,17 +54,4 @@ function PopoverContent({
   );
 }
 
-function PopoverAnchor({
-  className,
-  ...props
-}: PopoverPrimitive.Anchor.Props & { className?: string }) {
-  return (
-    <PopoverPrimitive.Anchor
-      data-slot="popover-anchor"
-      className={className}
-      {...props}
-    />
-  );
-}
-
-export { Popover, PopoverTrigger, PopoverContent, PopoverAnchor };
+export { Popover, PopoverTrigger, PopoverContent };

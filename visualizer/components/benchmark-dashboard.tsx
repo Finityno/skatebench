@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useMemo, useCallback, useEffect } from "react";
+import { useState, useMemo, useCallback, useEffect, useRef } from "react";
 import * as React from "react";
 import { HugeiconsIcon } from "@hugeicons/react";
 import { ArrowLeft01Icon, ArrowRight01Icon } from "@hugeicons/core-free-icons";
@@ -282,10 +282,21 @@ export default function BenchmarkDashboard() {
     return () => window.removeEventListener("resize", handleResize);
   }, []);
 
-  // Save preferences to localStorage when they change
+  // Save selected models to localStorage with debounce to prevent jank during rapid changes
+  const saveModelsTimeoutRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   useEffect(() => {
     if (!isClient) return;
-    setStorageItem(STORAGE_KEY, [...selectedModels]);
+    if (saveModelsTimeoutRef.current) {
+      clearTimeout(saveModelsTimeoutRef.current);
+    }
+    saveModelsTimeoutRef.current = setTimeout(() => {
+      setStorageItem(STORAGE_KEY, [...selectedModels]);
+    }, 300);
+    return () => {
+      if (saveModelsTimeoutRef.current) {
+        clearTimeout(saveModelsTimeoutRef.current);
+      }
+    };
   }, [selectedModels, isClient]);
 
   useEffect(() => {
