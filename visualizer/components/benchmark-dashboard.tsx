@@ -282,42 +282,26 @@ export default function BenchmarkDashboard() {
     return () => window.removeEventListener("resize", handleResize);
   }, []);
 
-  // Save selected models to localStorage with debounce to prevent jank during rapid changes
-  const saveModelsTimeoutRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+  // Save all preferences to localStorage with debounce to prevent jank during rapid changes
+  const savePreferencesTimeoutRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   useEffect(() => {
     if (!isClient) return;
-    if (saveModelsTimeoutRef.current) {
-      clearTimeout(saveModelsTimeoutRef.current);
+    if (savePreferencesTimeoutRef.current) {
+      clearTimeout(savePreferencesTimeoutRef.current);
     }
-    saveModelsTimeoutRef.current = setTimeout(() => {
+    savePreferencesTimeoutRef.current = setTimeout(() => {
       setStorageItem(STORAGE_KEY, [...selectedModels]);
+      setStorageItem(STORAGE_KEY_HORIZONTAL, String(isHorizontal));
+      setStorageItem(STORAGE_KEY_COMMAND_SELECTOR, String(useCommandSelector));
+      setStorageItem(STORAGE_KEY_SHOW_PERCENTAGES, String(showPercentages));
+      setStorageItem(STORAGE_KEY_SIDEBAR_COLLAPSED, String(sidebarCollapsed));
     }, 300);
     return () => {
-      if (saveModelsTimeoutRef.current) {
-        clearTimeout(saveModelsTimeoutRef.current);
+      if (savePreferencesTimeoutRef.current) {
+        clearTimeout(savePreferencesTimeoutRef.current);
       }
     };
-  }, [selectedModels, isClient]);
-
-  useEffect(() => {
-    if (!isClient) return;
-    setStorageItem(STORAGE_KEY_HORIZONTAL, String(isHorizontal));
-  }, [isHorizontal, isClient]);
-
-  useEffect(() => {
-    if (!isClient) return;
-    setStorageItem(STORAGE_KEY_COMMAND_SELECTOR, String(useCommandSelector));
-  }, [useCommandSelector, isClient]);
-
-  useEffect(() => {
-    if (!isClient) return;
-    setStorageItem(STORAGE_KEY_SHOW_PERCENTAGES, String(showPercentages));
-  }, [showPercentages, isClient]);
-
-  useEffect(() => {
-    if (!isClient) return;
-    setStorageItem(STORAGE_KEY_SIDEBAR_COLLAPSED, String(sidebarCollapsed));
-  }, [sidebarCollapsed, isClient]);
+  }, [selectedModels, isHorizontal, useCommandSelector, showPercentages, sidebarCollapsed, isClient]);
 
   const [zoomArea, setZoomArea] = useState<{
     x1: number | null;
